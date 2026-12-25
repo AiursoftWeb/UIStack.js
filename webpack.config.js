@@ -4,6 +4,36 @@ const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
+const { transformToRtl, stripRtlComments } = require("./scripts/rtl-transform");
+
+class RtlCssEmitPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("RtlCssEmitPlugin", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        {
+          name: "RtlCssEmitPlugin",
+          stage: Webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONS
+        },
+        () => {
+          const cssAsset = compilation.getAsset("css/app.css");
+          if (!cssAsset) {
+            return;
+          }
+          const source = cssAsset.source.source().toString();
+          const rtlCss = transformToRtl(source);
+          compilation.emitAsset(
+            "css/app.rtl.css",
+            new Webpack.sources.RawSource(rtlCss)
+          );
+          compilation.updateAsset(
+            "css/app.css",
+            new Webpack.sources.RawSource(stripRtlComments(source))
+          );
+        }
+      );
+    });
+  }
+}
 
 const opts = {
   rootDir: process.cwd(),
@@ -55,6 +85,8 @@ module.exports = {
       resourceRegExp: /^\.\/locale$/,
       contextRegExp: /moment$/
     }),
+    // Emit RTL stylesheet alongside LTR app.css before minification
+    new RtlCssEmitPlugin(),
   ],
   module: {
     rules: [
