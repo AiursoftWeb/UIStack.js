@@ -11,8 +11,40 @@ body {
   opacity: 1 !important;
 }
 
-html[data-sidebar-position=right] {
+// Preserve AppStack's right-sidebar layout on LTR documents without hijacking real dir="rtl" documents.
+html[data-sidebar-position=right]:not([dir="rtl"]) {
+  /*! rtl:ignore */
   direction: rtl;
+
+  .content,
+  footer.footer,
+  .sidebar,
+  .settings,
+  .navbar-nav,
+  .navbar input {
+    /*! rtl:ignore */
+    direction: ltr;
+  }
+}
+
+// On real dir="rtl" documents, data-sidebar-position=right moves the sidebar to the opposite (left) side via flex instead of flipping direction back to ltr.
+html[dir="rtl"][data-sidebar-position=right] {
+  .wrapper,
+  .navbar {
+    flex-direction: row-reverse;
+  }
+
+  .navbar-align {
+    /*! rtl:ignore */
+    margin-left: auto;
+    /*! rtl:ignore */
+    margin-right: 0;
+  }
+}
+
+// Prevent decorative letter-spacing from breaking cursive Arabic/RTL joins.
+html[dir="rtl"] .text-uppercase {
+  letter-spacing: 0;
 }
 
 @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {

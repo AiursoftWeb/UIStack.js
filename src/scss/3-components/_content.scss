@@ -1,7 +1,6 @@
 .content {
   padding: $content-padding;
   flex: 1;
-  direction: ltr;
 
   @include media-breakpoint-down(md) {
     width: 100vw;

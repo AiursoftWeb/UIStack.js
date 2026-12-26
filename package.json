@@ -1,6 +1,6 @@
 {
   "name": "@aiursoft/uistack",
-  "version": "2.0.47",
+  "version": "2.0.48",
   "description": "Aiursoft Modified UI Stack. Source is not open. But dist is open.",
   "files": [
     "dist"
@@ -8,7 +8,7 @@
   "scripts": {
     "clean": "rm -rf dist",
     "build": "npm run clean && cross-env NODE_ENV=production webpack --config webpack.config.js --progress",
-    "check": "npm run build"
+    "check": "npm run build && node scripts/test-rtl.js"
   },
   "devDependencies": {
     "@babel/core": "7.29.16",

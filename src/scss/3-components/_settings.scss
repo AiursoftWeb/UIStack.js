@@ -2,7 +2,6 @@ $settings-width: 320px;
 
 .settings {
   display: none;
-  direction: ltr;
 
   @include media-breakpoint-up(xl) {
     display: block;
