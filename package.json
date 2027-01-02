@@ -1,7 +1,8 @@
 {
   "name": "@aiursoft/uistack",
-  "version": "2.0.48",
+  "version": "2.0.49",
   "description": "Aiursoft Modified UI Stack. Source is not open. But dist is open.",
+  "license": "MIT",
   "files": [
     "dist"
   ],
